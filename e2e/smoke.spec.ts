@@ -78,3 +78,13 @@ test('keyboard: the first Tab shows "Skip to content", which jumps past the head
   await page.keyboard.press('Enter');
   await expect(page.locator('main#main')).toBeFocused();
 });
+
+test('Lesson 0 walks through Play, edit, grid and a check, then leads to Lesson 1', async ({ page }) => {
+  await page.goto('/lessons/lesson-00-start/');
+  await expect(page.locator('h1')).toHaveText('0. How this site works');
+  await expect(page.locator('.strudel-block')).toHaveCount(2);
+  await expect(page.locator('.cycle-grid')).toHaveCount(1);
+  await expect(page.locator('.check .runner__label')).toHaveText('Check · Type');
+  await expect(page.locator('.reference__empty')).toBeAttached();
+  await expect(page.locator('.lesson-nav a')).toHaveText('1. Cycles & mini-notation →');
+});

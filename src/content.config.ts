@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 const lessons = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/lessons' }),
   schema: z.object({
-    number: z.number().int().positive(),
+    number: z.number().int().nonnegative(),
     title: z.string(),
     goal: z.string(),
   }),

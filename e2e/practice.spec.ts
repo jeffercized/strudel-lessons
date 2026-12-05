@@ -97,8 +97,10 @@ test.describe('section progress', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Start here' })).toBeVisible();
     const resume = page.locator('[data-resume]');
-    await expect(resume).toHaveText('Start Lesson 1: Cycles & mini-notation →');
-    await expect(resume).toHaveAttribute('href', '/lessons/lesson-01-cycles/');
+    await expect(resume).toHaveText('Start Lesson 0: How this site works →');
+    await expect(resume).toHaveAttribute('href', '/lessons/lesson-00-start/');
+    // Lesson 0 done, Lesson 1 started: Continue points into Lesson 1.
+    await page.evaluate(() => localStorage.setItem('strudel-lessons:done:lesson-00-start', '1'));
     await page.goto(LESSON);
     await page.locator('.section-done button').nth(0).click();
     await page.goto('/');

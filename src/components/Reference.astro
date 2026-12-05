@@ -10,6 +10,7 @@ const lessons = referenceUpTo(lesson);
     <button type="button" class="link-button" data-ref-all>Expand all</button>
     <button type="button" class="reference__close" data-ref-close aria-label="Close reference">✕</button>
   </div>
+  {lessons.length === 0 && <p class="reference__empty">Sound names, symbols and functions show up here as each lesson teaches them.</p>}
   {lessons.map((l) => (
     <details class="reference__lesson" data-ref-lesson={l.lesson} open={l.lesson === lesson}>
       <summary>Lesson {l.lesson}{l.lesson === lesson && <span class="reference__now"> · this lesson</span>}</summary>
