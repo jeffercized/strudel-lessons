@@ -27,7 +27,7 @@ const { prev, next } = neighbors(lessons, entry.id);
 const sections = lessonSections(headings);
 ---
 <Base title={`${entry.data.number}. ${entry.data.title}`}>
-  <script is:inline slot="head" src={STRUDEL_REPL_URL} integrity={STRUDEL_REPL_INTEGRITY} crossorigin="anonymous"></script>
+  <script is:inline slot="head" defer src={STRUDEL_REPL_URL} integrity={STRUDEL_REPL_INTEGRITY} crossorigin="anonymous"></script>
   <p><a href="/">← All lessons</a></p>
   <article class="lesson" data-lesson={entry.id}>
     <h1>{entry.data.number}. {entry.data.title}</h1>
@@ -38,9 +38,12 @@ const sections = lessonSections(headings);
           <span class="progress__count" data-progress-count>0 / {sections.length} sections</span>
           <a class="button button--primary" data-progress-continue href={`#${sections[0].slug}`}>Continue where you left off →</a>
         </div>
-        <ol class="progress__list">
-          {sections.map((s) => <li><a href={`#${s.slug}`} data-section-link={s.slug} title={s.title}>{s.short}</a></li>)}
-        </ol>
+        <details class="progress__sections">
+          <summary>Jump to a section</summary>
+          <ol class="progress__list">
+            {sections.map((s) => <li><a href={`#${s.slug}`} data-section-link={s.slug} title={s.title}>{s.short}</a></li>)}
+          </ol>
+        </details>
       </nav>
     )}
     <Content />

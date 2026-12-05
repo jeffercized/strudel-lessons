@@ -7,6 +7,19 @@ import { playback as coordinator } from './playback';
 const store = createStore(safeLocalStorage());
 const lesson = document.querySelector<HTMLElement>('[data-lesson]')?.dataset.lesson ?? 'unknown';
 
+/** Strudel's audio clock. Its script exposes a global `strudel` with getAudioContext(). */
+function audioState(): AudioContextState | null {
+  const api = (window as unknown as { strudel?: { getAudioContext?: () => AudioContext } }).strudel;
+  try {
+    return api?.getAudioContext?.().state ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// The first Play on a page downloads the sounds, which can take a moment of silence.
+let firstPlay = true;
+
 function isRunShortcut(e: KeyboardEvent): boolean {
   return e.key === 'Enter' && (e.metaKey || e.ctrlKey || e.altKey);
 }
@@ -52,11 +65,19 @@ async function mount(block: HTMLElement): Promise<void> {
   const run = async () => {
     coordinator.claim(id);
     sync();
-    status.textContent = '';
+    status.textContent = firstPlay ? 'Loading sounds… the first play can take a few seconds.' : '';
     try {
       await editor.evaluate();
       const error = evalErrorMessage(editor);
       if (error) status.textContent = `Error: ${error}`;
+      else {
+        // Give the browser a moment to start audio, then clear the loading note or explain the silence.
+        window.setTimeout(() => {
+          if (audioState() === 'suspended') status.textContent = 'No sound? Your browser blocked audio. Press Play once more, and check your volume.';
+          else if (status.textContent?.startsWith('Loading')) status.textContent = '';
+        }, 2000);
+      }
+      firstPlay = false;
       setPlaying(!error);
     } catch (err) {
       status.textContent = `Error: ${(err as Error).message}`;

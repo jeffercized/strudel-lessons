@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 const { review, lesson } = Astro.props;
 ---
 <Base title={`Mixed review: ${lesson.data.number}. ${lesson.data.title}`}>
-  <script is:inline slot="head" src={STRUDEL_REPL_URL} integrity={STRUDEL_REPL_INTEGRITY} crossorigin="anonymous"></script>
+  <script is:inline slot="head" defer src={STRUDEL_REPL_URL} integrity={STRUDEL_REPL_INTEGRITY} crossorigin="anonymous"></script>
   <p><a href={`/lessons/${lesson.id}/`}>← Back to lesson {lesson.data.number}</a></p>
   <div class="practice">
     <h1>Mixed review</h1>

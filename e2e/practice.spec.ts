@@ -91,6 +91,19 @@ test.describe('section progress', () => {
     await page.goto('/');
     await expect(page.locator('[data-section-progress="lesson-01-cycles"]')).toHaveText('2 / 13');
   });
+
+  test('home page: Start here button becomes Continue once you have started', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Start here' })).toBeVisible();
+    const resume = page.locator('[data-resume]');
+    await expect(resume).toHaveText('Start Lesson 1: Cycles & mini-notation →');
+    await expect(resume).toHaveAttribute('href', '/lessons/lesson-01-cycles/');
+    await page.goto(LESSON);
+    await page.locator('.section-done button').nth(0).click();
+    await page.goto('/');
+    await expect(resume).toHaveText('Continue: Lesson 1, 1. Space: next step →');
+    await expect(resume).toHaveAttribute('href', '/lessons/lesson-01-cycles/#1-space-next-step');
+  });
 });
 
 test.describe('mixed review', () => {
