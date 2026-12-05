@@ -1,0 +1,17 @@
+{
+  "lesson": "lesson-00-start",
+  "checks": {
+    "first-type": {
+      "section": "4. Checks",
+      "type": "type",
+      "items": [
+        {
+          "code": "s(\"bd sd\")",
+          "gaps": "s(\"bd ▢▢\")",
+          "description": "A kick, then a snare."
+        }
+      ]
+    }
+  },
+  "review": []
+}

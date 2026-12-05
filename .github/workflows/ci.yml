@@ -33,3 +33,23 @@ jobs:
 
       # Builds the static site. It never deploys.
       - run: npm run build
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - run: npm ci
+
+      # The browser the tests drive (desktop, iPad and phone sizes all use Chromium).
+      - run: npx playwright install --with-deps chromium
+
+      # Builds the site, serves it with the live security headers, and runs every browser
+      # test: players load and play, checks, progress, the Reference panel, accessibility.
+      - run: npx playwright test --trace off

@@ -26,7 +26,10 @@ describe('renderStrudelBlock', () => {
     const html = renderStrudelBlock('s("bd")', 3, 'Four on the floor');
     expect(html).toContain('data-index="3"');
     for (const a of ['play', 'stop', 'reset', 'open', 'grid']) expect(html).toContain(`data-action="${a}"`);
-    expect(html).toContain('<div class="strudel-block__title">Four on the floor</div>');
+    expect(html).toContain('<div class="strudel-block__title" id="strudel-block-3-title">Four on the floor</div>');
+    // Play, Stop and Reset are described by the title for screen readers.
+    expect(html).toContain('<button type="button" data-action="play" aria-describedby="strudel-block-3-title">▶ Play</button>');
+    expect(renderStrudelBlock('s("bd")', 0)).not.toContain('aria-describedby');
     expect(renderStrudelBlock('s("bd")', 0)).not.toContain('strudel-block__title');
     expect(html).toContain('<div class="strudel-block__live-grid" hidden></div>');
   });

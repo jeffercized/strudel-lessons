@@ -16,6 +16,8 @@ describe('lessonSections', () => {
 describe('shortTitle', () => {
   it('keeps the number and the part before the colon', () => {
     expect(shortTitle('4. [ ] : split one step into smaller steps')).toBe('4. [ ]');
+    expect(shortTitle('4. :n : pick a variation')).toBe('4. :n');
+    expect(shortTitle('Tempo: setcpm')).toBe('Tempo');
     expect(shortTitle('1. Space: next step')).toBe('1. Space');
     expect(shortTitle('Tempo: setcpm')).toBe('Tempo');
     expect(shortTitle('The one big idea')).toBe('The one big idea');

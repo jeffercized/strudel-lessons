@@ -5,12 +5,15 @@ Strudel learning site. Astro static site; lessons are markdown in src/content/le
 - Security headers live in vercel.json. Browser tests run under them (e2e/serve-dist.mjs); a new outside host (samples, scripts) must be added to the Content-Security-Policy or it will be blocked.
 - Lesson TEXT is authored outside this repo. Never rewrite teaching content; only fix code that won't run, and report it.
 - ```strudel blocks = playable editors (@strudel/repl, pinned version). ```grid blocks = static cycle diagrams using Strudel's parser.
+- The player is served by the site: scripts/vendor-strudel.mjs copies node_modules/@strudel/repl/dist into public/vendor/ (git-ignored) before dev/build and checks it against STRUDEL_REPL_INTEGRITY. To upgrade, change package.json and src/lib/strudel-version.ts together.
+- Lesson editors mount lazily (near the screen, or on Play). Browser tests must scroll a block into view before expecting its editor.
+- Reference panel data: src/lib/reference.ts. A unit test fails if a lesson's cheat card has a code the reference lacks.
 - Never use slider(): it doesn't work in every browser.
 - No backend. State in localStorage only.
 - Explain every change in plain language in PR descriptions.
 - Plans (docs/plans/), prototypes (docs/prototypes/) and spike notes (spike/) are local only and git-ignored.
 - @strudel/mini is pinned to 1.2.5 because 1.2.6 crashes on import in Node.
-- Checks: npm run lint && npm run typecheck && npm test && npm run build
+- Checks: npm run lint && npm run typecheck && npm test && npm run build. CI also runs every browser test (npx playwright test), including axe accessibility scans.
 - Astro 7: remark plugins need @astrojs/markdown-remark; build uses --force (content cache goes stale); `astro dev`/`preview` run detached (stop with `npx astro dev stop`). The dev server can keep serving stale lesson HTML after a remark-plugin change, even with --force; test those on `npm run build` + a static server.
 - Strudel: a missing sample (e.g. `perc` with no bank) does NOT set evalError; check `soundMap.get()` in the browser. Cmd+Enter is handled by our code, not Strudel.
 - `<strudel-editor>` puts its visible code box *next to* itself, not inside. To hide one, wrap it in an off-screen box (see src/scripts/practice/sound.ts).

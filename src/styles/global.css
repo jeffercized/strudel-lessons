@@ -31,6 +31,10 @@ button, .button {
   display: inline-flex; align-items: center; text-decoration: none;
 }
 button:hover, .button:hover { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main:focus { outline: none; }
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 10; padding: 10px 16px; background: var(--accent); color: var(--bg); font-weight: 600; border-radius: var(--radius); }
+.skip-link:focus { top: 12px; }
 
 .start-here { margin: 0 0 2rem; padding: 16px; background: var(--surface); border-radius: var(--radius); border-left: 4px solid var(--accent); }
 .start-here h2 { margin: 0 0 8px; font-size: 1.2em; }
@@ -71,7 +75,13 @@ button:hover, .button:hover { border-color: var(--accent); }
 .strudel-block__editor canvas { max-width: 100%; }
 .strudel-block__controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .strudel-block__status { margin: 6px 0 0; color: var(--muted); font-size: 0.85em; min-height: 1.2em; }
+.strudel-block { position: relative; }
 .strudel-block.is-playing { outline: 2px solid var(--try); }
+/* Not only the green outline: a text label says it's playing, for color-blind readers too. */
+.strudel-block.is-playing::after {
+  content: "▶ Playing"; position: absolute; top: 10px; right: 12px;
+  font: 600 12px var(--mono); color: var(--try);
+}
 
 blockquote { margin: 1.25rem 0; padding: 10px 16px; border-left: 4px solid var(--surface-2); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; }
 blockquote p { margin: 0.4em 0; }
@@ -130,3 +140,56 @@ blockquote p { margin: 0.4em 0; }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--muted); display: inline-block; padding: 12px 0; }
 .site-footer a:hover { color: var(--text); }
+
+/* Lesson layout: sections | lesson | reference on wide screens (like Strudel's workshop pages). */
+.page--wide { max-width: none; }
+.lesson-layout { max-width: 720px; margin: 0 auto; }
+.lesson-main { min-width: 0; }
+.lesson-toc { display: none; }
+.lesson-toc ol { list-style: none; margin: 0; padding: 0; }
+.lesson-toc__title { font-weight: 600; margin: 0 0 8px; font-size: 0.9em; }
+.lesson-toc a {
+  display: block; padding: 6px 10px; border-left: 2px solid var(--surface-2); color: var(--muted);
+  text-decoration: none; font-size: 0.88em;
+}
+.lesson-toc a:hover { color: var(--text); }
+.lesson-toc a[aria-current] { color: var(--text); border-left-color: var(--accent); background: var(--surface); }
+.lesson-toc a.is-complete::after { content: " ✓"; color: var(--try); }
+
+.reference { background: var(--surface); font-size: 0.88em; }
+.reference__head { display: flex; align-items: center; gap: 8px; padding: 12px 16px 4px; }
+.reference__head h2 { margin: 0 auto 0 0; font-size: 1.05em; }
+.reference__close { min-height: 40px; min-width: 40px; justify-content: center; padding: 0; }
+.reference__empty { padding: 4px 16px 16px; color: var(--muted); margin: 0; }
+.reference__lesson { border-top: 1px solid var(--surface-2); padding: 0 16px; }
+.reference__lesson summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+.reference__now { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.reference__group h3 { margin: 4px 0 6px; font: 600 0.78em var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.reference__group dl { margin: 0 0 12px; }
+.reference__entry { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; padding: 4px 0; }
+.reference__entry dt { margin: 0; }
+.reference__entry dt code { white-space: nowrap; }
+.reference__entry dd { margin: 0; color: var(--text); }
+.reference__example { display: block; margin-top: 2px; width: fit-content; color: var(--muted); }
+
+/* Narrow screens: the reference is a drawer behind a floating button. */
+.reference {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 20; width: min(340px, 88vw); overflow-y: auto;
+  transform: translateX(100%); visibility: hidden; transition: transform 0.2s ease, visibility 0.2s;
+  box-shadow: -8px 0 24px rgba(0,0,0,0.4);
+}
+.reference.is-open { transform: none; visibility: visible; }
+.reference-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 15; background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+@media (prefers-reduced-motion: reduce) { .reference { transition: none; } }
+
+@media (min-width: 1200px) {
+  .lesson-layout { max-width: 1340px; display: grid; grid-template-columns: 200px minmax(0, 720px) 300px; justify-content: center; gap: 40px; }
+  .lesson-toc, .reference {
+    display: block; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto;
+    padding-top: 24px; padding-bottom: 24px;
+  }
+  .reference { transform: none; visibility: visible; width: auto; box-shadow: none; border-radius: var(--radius); padding-top: 0; top: 24px; max-height: calc(100vh - 48px); }
+  .reference__close, .reference-toggle { display: none; }
+  /* The left sidebar replaces the "Jump to a section" list. */
+  .progress__sections { display: none; }
+}

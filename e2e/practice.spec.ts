@@ -37,6 +37,7 @@ test.describe('inline checks', () => {
   test('one sound at a time: a check stops a lesson block, and the reverse', async ({ page }) => {
     await page.goto(LESSON);
     const block = page.locator('.strudel-block').first();
+    await block.scrollIntoViewIfNeeded();
     await expect.poll(() => block.evaluate((b) => !!(b.querySelector('strudel-editor') as HTMLElement & { editor?: unknown })?.editor), { timeout: 20000 }).toBe(true);
     await block.getByRole('button', { name: '▶ Play' }).click();
     await expect(block).toHaveClass(/is-playing/);
@@ -96,8 +97,10 @@ test.describe('section progress', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Start here' })).toBeVisible();
     const resume = page.locator('[data-resume]');
-    await expect(resume).toHaveText('Start Lesson 1: Cycles & mini-notation →');
-    await expect(resume).toHaveAttribute('href', '/lessons/lesson-01-cycles/');
+    await expect(resume).toHaveText('Start Lesson 0: How this site works →');
+    await expect(resume).toHaveAttribute('href', '/lessons/lesson-00-start/');
+    // Lesson 0 done, Lesson 1 started: Continue points into Lesson 1.
+    await page.evaluate(() => localStorage.setItem('strudel-lessons:done:lesson-00-start', '1'));
     await page.goto(LESSON);
     await page.locator('.section-done button').nth(0).click();
     await page.goto('/');
@@ -201,4 +204,30 @@ test('grid diagrams play and stop, one sound at a time', async ({ page }) => {
   await expect(repeat).toHaveAttribute('aria-pressed', 'false');
   await grid('bd@3 sd').getByRole('button', { name: '■ Stop' }).click();
   await expect(stretch).toHaveAttribute('aria-pressed', 'false');
+});
+
+test.describe('lesson 2 checks', () => {
+  const L2 = '/lessons/lesson-02-sounds/';
+
+  test('every section has its check, and the Mixed review is linked', async ({ page }) => {
+    await page.goto(L2);
+    await expect(page.locator('.check .runner__label')).toHaveCount(9);
+    await expect(page.locator('.check--missing')).toHaveCount(0);
+    await expect(page.locator('.check[data-check="bank"] .runner__label')).toHaveText('Check · Type');
+    await expect(page.getByRole('link', { name: 'Mixed review →' })).toHaveAttribute('href', `${L2}practice/`);
+    await noSideScroll(page);
+  });
+
+  test('Type: the right rhythm on the wrong machine is not counted as right', async ({ page }) => {
+    await page.goto(L2);
+    const check = page.locator('.check[data-check="bank"]');
+    await check.getByRole('button', { name: /From memory/ }).click();
+    const input = check.locator('[data-type="input"]');
+    await input.fill('s("bd*4, ~ cp ~ cp").bank("RolandTR808")');
+    await check.locator('[data-type="check"]').click();
+    await expect(check.locator('[data-type="fb"]')).toContainText("Right rhythm, but check the .bank part");
+    await input.fill('s("bd*4, ~ cp ~ cp").bank("RolandTR909")');
+    await check.locator('[data-type="check"]').click();
+    await expect(check.locator('[data-type="fb"]')).toContainText('Correct.');
+  });
 });

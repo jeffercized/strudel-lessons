@@ -4,7 +4,7 @@ import astro from 'eslint-plugin-astro';
 import globals from 'globals';
 
 export default [
-  { ignores: ['dist/', '.astro/', '.vercel/', 'node_modules/', 'spike/', 'playwright-report/', 'test-results/', '.superpowers/'] },
+  { ignores: ['dist/', '.astro/', '.vercel/', 'node_modules/', 'spike/', 'playwright-report/', 'test-results/', '.superpowers/', 'public/vendor/'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,

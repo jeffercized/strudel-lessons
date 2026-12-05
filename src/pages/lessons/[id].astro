@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import DrillTemplates from '../../components/practice/DrillTemplates.astro';
+import Reference from '../../components/Reference.astro';
 import Base from '../../layouts/Base.astro';
 import { neighbors, sortLessons } from '../../lib/lessons';
 import { missingChecks } from '../../lib/practice/checks';
@@ -26,8 +27,18 @@ const { Content, headings } = await render(entry);
 const { prev, next } = neighbors(lessons, entry.id);
 const sections = lessonSections(headings);
 ---
-<Base title={`${entry.data.number}. ${entry.data.title}`}>
-  <script is:inline slot="head" defer src={STRUDEL_REPL_URL} integrity={STRUDEL_REPL_INTEGRITY} crossorigin="anonymous"></script>
+<Base title={`${entry.data.number}. ${entry.data.title}`} wide>
+  <script is:inline slot="head" async src={STRUDEL_REPL_URL} integrity={STRUDEL_REPL_INTEGRITY} crossorigin="anonymous"></script>
+  <div class="lesson-layout">
+  {sections.length > 0 && (
+    <nav class="lesson-toc" aria-label="Sections in this lesson">
+      <p class="lesson-toc__title">{entry.data.number}. {entry.data.title}</p>
+      <ol>
+        {sections.map((s) => <li><a href={`#${s.slug}`} data-section-link={s.slug} data-toc-link>{s.short}</a></li>)}
+      </ol>
+    </nav>
+  )}
+  <div class="lesson-main">
   <p><a href="/">← All lessons</a></p>
   <article class="lesson" data-lesson={entry.id}>
     <h1>{entry.data.number}. {entry.data.title}</h1>
@@ -65,11 +76,10 @@ const sections = lessonSections(headings);
       <p class="reset-row__note" data-reset="note" role="status"></p>
     </div>
   )}
+  </div>
+  <Reference lesson={entry.data.number} />
+  </div>
   {checks && <script is:inline type="application/json" id="practice-data" set:html={JSON.stringify({ lesson: entry.id, checks }).replace(/</g, '\\u003c')} />}
   <DrillTemplates />
-  <script>import '../../scripts/done.ts';</script>
-  <script>import '../../scripts/strudel-blocks.ts';</script>
-  <script>import '../../scripts/sections.ts';</script>
-  <script>import '../../scripts/checks.ts';</script>
-  <script>import '../../scripts/grid-play.ts';</script>
+  <script>import '../../scripts/lesson-page.ts';</script>
 </Base>

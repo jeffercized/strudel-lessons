@@ -1,0 +1,405 @@
+{
+  "lesson": "lesson-02-sounds",
+  "checks": {
+    "sounds-big-idea": {
+      "section": "The one big idea",
+      "type": "read",
+      "items": [
+        {
+          "line": "s(\"hh:2*8\").bank(\"RolandTR909\")",
+          "parts": [
+            {
+              "text": "s",
+              "kind": "fn",
+              "label": "s",
+              "title": "The sound function",
+              "detail": "Plays the sounds named inside its parentheses."
+            },
+            {
+              "text": "(",
+              "kind": "punc",
+              "label": "( )",
+              "title": "Parentheses",
+              "detail": "Hand the function something to work with."
+            },
+            {
+              "text": "\"",
+              "kind": "str",
+              "label": "\" \"",
+              "title": "Quotes",
+              "detail": "Everything between the quotes is mini-notation."
+            },
+            {
+              "text": "hh",
+              "kind": "str",
+              "label": "hh",
+              "title": "The name",
+              "detail": "Which kind of drum: a closed hi-hat."
+            },
+            {
+              "text": ":2",
+              "kind": "str",
+              "label": ":2",
+              "title": "The variation",
+              "detail": "Which recording of that drum. Counting starts at 0, so :2 is the third one."
+            },
+            {
+              "text": "*8",
+              "kind": "str",
+              "label": "*8",
+              "title": "Mini-notation",
+              "detail": "Eight per cycle: eighth notes."
+            },
+            {
+              "text": "\"",
+              "kind": "str",
+              "label": "\" \"",
+              "title": "Closing quote",
+              "detail": "The rhythm ends here."
+            },
+            {
+              "text": ")",
+              "kind": "punc",
+              "label": "( )",
+              "title": "Closing parenthesis",
+              "detail": "Closes s(…)."
+            },
+            {
+              "text": ".bank",
+              "kind": "fn",
+              "label": ".bank",
+              "title": "The bank function",
+              "detail": "Chooses the drum machine every sound in the line comes from."
+            },
+            {
+              "text": "(\"RolandTR909\")",
+              "kind": "str",
+              "label": "\"RolandTR909\"",
+              "title": "The bank name",
+              "detail": "A Roland TR-909, in quotes because it is a name."
+            }
+          ],
+          "quiz": [
+            {
+              "question": "Tap the part that picks the drum machine.",
+              "correctParts": [
+                8,
+                9
+              ],
+              "explanation": "<code>.bank(\"RolandTR909\")</code> picks the machine. Change it and every sound in the line changes."
+            },
+            {
+              "question": "Tap the variation: which recording of the drum.",
+              "correctParts": [
+                4
+              ],
+              "explanation": "<code>:2</code> right after the name picks the recording. No number means <code>:0</code>."
+            },
+            {
+              "question": "Tap the drum's name.",
+              "correctParts": [
+                3
+              ],
+              "explanation": "<code>hh</code> is the closed hi-hat. The name says what kind of drum; the bank and variation say which one."
+            }
+          ]
+        }
+      ]
+    },
+    "drum-names": {
+      "section": "1. The drum names worth knowing",
+      "type": "ear",
+      "items": [
+        {
+          "answer": "bd*4, rd*8",
+          "decoys": [
+            "bd*4, hh*8",
+            "bd*4, oh*8"
+          ]
+        },
+        {
+          "answer": "bd sd bd [lt mt ht]",
+          "decoys": [
+            "bd sd bd [ht mt lt]",
+            "bd sd bd [sd sd sd]"
+          ]
+        }
+      ]
+    },
+    "bank": {
+      "section": "2. .bank() : pick the drum machine",
+      "type": "type",
+      "items": [
+        {
+          "code": "s(\"bd*4, ~ cp ~ cp\").bank(\"RolandTR909\")",
+          "gaps": "s(\"bd*4, ~ cp ~ cp\")▢▢▢▢▢(\"Roland▢▢▢▢▢\")",
+          "description": "The Lesson 1 beat, played on a TR-909."
+        }
+      ]
+    },
+    "layer-banks": {
+      "section": "3. Different banks on different layers",
+      "type": "fix",
+      "items": [
+        {
+          "broken": "s(\"bd*4\").bank(\"RolandTR808\"",
+          "strudelSays": "SyntaxError: Unexpected token (1:28)",
+          "hint": "Count the parentheses after .bank.",
+          "sameRhythmAs": "bd*4",
+          "explanation": "<code>.bank(</code> opens a parenthesis that never closes. Character 28 is the very end of the line, where Strudel was still waiting for a <code>)</code>."
+        },
+        {
+          "broken": "s(\"hh*16\").bank(\"RolandTR909)",
+          "strudelSays": "SyntaxError: Unterminated string constant (1:16)",
+          "hint": "Look at the quotes around the machine name.",
+          "sameRhythmAs": "hh*16",
+          "explanation": "The name opens a quote but never closes it, so Strudel reads everything after it as text. The <code>(1:15)</code> points at where that quote starts."
+        }
+      ]
+    },
+    "variation": {
+      "section": "4. :n : pick a variation",
+      "type": "build",
+      "items": [
+        {
+          "target": "bd:3*4",
+          "hint": "Variation 3 of the kick, four times in the cycle: the name, :3, then *4."
+        },
+        {
+          "target": "hh:0 hh:1 hh:2 hh:3",
+          "hint": "Four hi-hats, each a different recording: :0, :1, :2 and :3."
+        }
+      ]
+    },
+    "gain": {
+      "section": "5. .gain() : volume, and why it makes drums feel human",
+      "type": "read",
+      "items": [
+        {
+          "line": "s(\"hh*16\").gain(\"[0.8 0.3 0.5 0.3]*4\")",
+          "parts": [
+            {
+              "text": "s",
+              "kind": "fn",
+              "label": "s",
+              "title": "The sound function",
+              "detail": "Plays the sounds named inside its parentheses."
+            },
+            {
+              "text": "(",
+              "kind": "punc",
+              "label": "( )",
+              "title": "Parentheses",
+              "detail": "Hand the function something to work with."
+            },
+            {
+              "text": "\"",
+              "kind": "str",
+              "label": "\" \"",
+              "title": "Quotes",
+              "detail": "The rhythm starts here."
+            },
+            {
+              "text": "hh*16",
+              "kind": "str",
+              "label": "hh*16",
+              "title": "The rhythm",
+              "detail": "Sixteen hi-hats per cycle: sixteenth notes."
+            },
+            {
+              "text": "\"",
+              "kind": "str",
+              "label": "\" \"",
+              "title": "Closing quote",
+              "detail": "The rhythm ends here."
+            },
+            {
+              "text": ")",
+              "kind": "punc",
+              "label": "( )",
+              "title": "Closing parenthesis",
+              "detail": "Closes s(…)."
+            },
+            {
+              "text": ".gain",
+              "kind": "fn",
+              "label": ".gain",
+              "title": "The gain function",
+              "detail": "Volume. 1 is normal, lower is quieter."
+            },
+            {
+              "text": "(",
+              "kind": "punc",
+              "label": "( )",
+              "title": "Parentheses",
+              "detail": "What volume to use."
+            },
+            {
+              "text": "\"",
+              "kind": "str",
+              "label": "\" \"",
+              "title": "Quotes",
+              "detail": "A pattern of volumes, so it goes in quotes like a rhythm."
+            },
+            {
+              "text": "[0.8 0.3 0.5 0.3]*4",
+              "kind": "str",
+              "label": "[0.8 0.3 0.5 0.3]*4",
+              "title": "The accent pattern",
+              "detail": "Four volumes, repeated four times: strong, weak, medium, weak. Each one lines up with a hat."
+            },
+            {
+              "text": "\"",
+              "kind": "str",
+              "label": "\" \"",
+              "title": "Closing quote",
+              "detail": "The volume pattern ends here."
+            },
+            {
+              "text": ")",
+              "kind": "punc",
+              "label": "( )",
+              "title": "Closing parenthesis",
+              "detail": "Closes .gain(…)."
+            }
+          ],
+          "quiz": [
+            {
+              "question": "Tap the part that sets how loud each hit is.",
+              "correctParts": [
+                9
+              ],
+              "explanation": "The numbers inside <code>.gain(\"…\")</code> are the volumes. They line up in time with the hats, like velocity on a keyboard."
+            },
+            {
+              "question": "Tap the part that decides when the hats play.",
+              "correctParts": [
+                3
+              ],
+              "explanation": "<code>hh*16</code>, inside <code>s(\"…\")</code>, is the rhythm. The gain pattern only changes how loud each hit is."
+            },
+            {
+              "question": "Tap the function that sets volume.",
+              "correctParts": [
+                6
+              ],
+              "explanation": "<code>.gain</code> is volume. It is chained on with a dot, like <code>.bank</code>."
+            }
+          ]
+        }
+      ]
+    },
+    "speed": {
+      "section": "6. .speed() : pitch a drum up or down",
+      "type": "type",
+      "items": [
+        {
+          "code": "s(\"bd*4\").bank(\"RolandTR909\").speed(0.8)",
+          "gaps": "s(\"bd*4\").bank(\"RolandTR909\").▢▢▢▢▢(▢▢▢)",
+          "description": "A heavier, pitched-down 909 kick."
+        },
+        {
+          "code": "s(\"~ ~ ~ cr\").bank(\"RolandTR909\").speed(-1)",
+          "gaps": "s(\"~ ~ ~ cr\").bank(\"RolandTR909\").speed(▢▢)",
+          "description": "A reversed crash, rushing into the next bar."
+        }
+      ]
+    },
+    "crash": {
+      "section": "7. Crash on bar 1: combining what you know",
+      "type": "build",
+      "items": [
+        {
+          "target": "<cr ~ ~ ~>",
+          "hint": "One item per cycle with < >: the crash, then three empty bars."
+        },
+        {
+          "target": "bd*4, <cr ~ ~ ~>",
+          "hint": "Two layers: a kick on every beat, and a crash on the first beat of every 4th bar."
+        }
+      ]
+    },
+    "kit": {
+      "section": "Build: a kit that sounds like your track",
+      "type": "fix",
+      "items": [
+        {
+          "broken": "s(\"hh*16\").bank(\"RolandTR909\") gain(0.4)",
+          "strudelSays": "SyntaxError: Unexpected token (1:31)",
+          "hint": "How does one function connect to the next?",
+          "sameRhythmAs": "hh*16",
+          "explanation": "Each chained function starts with a dot: <code>.gain(0.4)</code>. Character 31 is the <code>g</code> right where the dot is missing."
+        },
+        {
+          "broken": "s(\"bd:1*4\").bank(\"RolandTR909\").gain(0.8))",
+          "strudelSays": "SyntaxError: Unexpected token (1:41)",
+          "hint": "Count the parentheses at the end.",
+          "sameRhythmAs": "bd:1*4",
+          "explanation": "One <code>)</code> too many. <code>.gain(0.8)</code> already closed, so Strudel reaches the extra one at character 41 and has nothing to match it with."
+        }
+      ]
+    }
+  },
+  "review": [
+    {
+      "type": "ear",
+      "item": {
+        "answer": "~ ~ ~ cr",
+        "decoys": [
+          "~ ~ ~ rd",
+          "~ ~ ~ oh"
+        ]
+      }
+    },
+    {
+      "type": "build",
+      "item": {
+        "target": "bd:1*4, ~ cp:2 ~ cp:2",
+        "hint": "Kick variation 1 on every beat, clap variation 2 on beats 2 and 4."
+      }
+    },
+    {
+      "type": "type",
+      "item": {
+        "code": "s(\"bd*4, [~ oh]*4\").bank(\"RolandTR808\")",
+        "gaps": "s(\"bd*4, [~ oh]*4\").▢▢▢▢(\"RolandTR▢▢▢\")",
+        "description": "Off-beat open hats over a kick, on an 808."
+      }
+    },
+    {
+      "type": "predict",
+      "item": {
+        "pattern": "bd ~ ~ <cr ~>",
+        "steps": 4
+      }
+    },
+    {
+      "type": "fix",
+      "item": {
+        "broken": "s(\"bd*4\").bank(RolandTR909)",
+        "strudelSays": "ReferenceError: RolandTR909 is not defined",
+        "hint": "Look at the drum machine name.",
+        "sameRhythmAs": "bd*4",
+        "explanation": "Names need quotes: <code>.bank(\"RolandTR909\")</code>. Without them Strudel looks for something in the code called <code>RolandTR909</code> and says it is not defined."
+      }
+    },
+    {
+      "type": "ear",
+      "item": {
+        "answer": "bd*4, [~ oh]*4",
+        "decoys": [
+          "bd*4, [~ hh]*4",
+          "bd*4, oh*4"
+        ]
+      }
+    },
+    {
+      "type": "type",
+      "item": {
+        "code": "s(\"~ ~ ~ [lt lt lt lt]\").speed(1.5)",
+        "gaps": "s(\"~ ~ ~ [lt lt lt lt]\").▢▢▢▢▢(▢▢▢)",
+        "description": "A tom fill, pitched up."
+      }
+    }
+  ]
+}
