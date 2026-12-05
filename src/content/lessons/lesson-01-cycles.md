@@ -62,8 +62,6 @@ bd ~ bd ~
 s("bd ~ bd ~")
 ```
 
-> **Try:** Four steps = four beats, so this plays the kick on beats 1 and 3. Change it so the kick plays **only on beat 4**.
-
 ```check id="rest"
 ```
 
@@ -81,7 +79,7 @@ hh*8
 s("hh*8")
 ```
 
-> **Try:** Change `8` to `16`. Then to `3`. You just played sixteenth notes, then a slow triplet feel.
+> **Experiment:** Change `8` to `16`. Then to `3`. You just played sixteenth notes, then a slow triplet feel.
 
 ```check id="star"
 ```
@@ -108,7 +106,7 @@ s("bd [sd sd] bd sd")
 bd [hh hh hh] bd [hh hh hh hh]
 ```
 
-> **Try:** Turn beat 4 into a triplet of snares.
+> **Challenge:** Turn beat 4 into a triplet of snares.
 
 ```check id="brackets"
 ```
@@ -152,7 +150,7 @@ s("bd sd bd <sd [sd sd]>, hh*8")
 
 > **Piano:** It works like first and second endings: the same bar, with a different last beat each time through.
 
-> **Try:** Make it a 4-bar phrase where only bar 4 gets the fill: `<sd sd sd [sd sd sd sd]>`.
+> **Experiment:** Make it a 4-bar phrase where only bar 4 gets the fill: `<sd sd sd [sd sd sd sd]>`.
 
 ```check id="angle"
 ```
@@ -191,7 +189,7 @@ A question mark gives a step a 50% chance of not playing. On fast hi-hats it sou
 s("bd*4, hh*16?")
 ```
 
-> **Try:** `hh*16?0.2` → only a 20% chance of skipping. Try `0.8` too.
+> **Experiment:** `hh*16?0.2` → only a 20% chance of skipping. Try `0.8` too.
 
 ---
 
@@ -207,7 +205,7 @@ bd(3,8)
 s("bd(3,8), hh*8")
 ```
 
-> **Try:** `(5,8)`, `(7,16)`, `(3,8,2)`. The third number shifts the start point.
+> **Experiment:** `(5,8)`, `(7,16)`, `(3,8,2)`. The third number shifts the start point.
 
 ```check id="euclid"
 ```
@@ -254,7 +252,7 @@ Three rules cover almost every line you'll read:
 
 Most errors come from these rules being broken by one character: a missing `)`, a missing quote, or a comma where a dot should be. When Strudel shows an error, check those three first.
 
-> **Try:** Change `0.8` to `0.3`. Then delete the whole `.gain(0.8)` and play it again. The line still works, because each chained function is optional.
+> **Experiment:** Change `0.8` to `0.3`. Then delete the whole `.gain(0.8)` and play it again. The line still works, because each chained function is optional.
 
 ```check id="reading"
 ```
@@ -263,7 +261,7 @@ Most errors come from these rules being broken by one character: a missing `)`, 
 
 ## Build: your first track skeleton
 
-`$:` starts a new independent layer, like separate tracks in a DAW. `.bank(...)` picks a drum machine. `.gain(...)` is volume (you'll learn this properly in lesson 5).
+`$:` starts a new independent layer, like separate tracks in a DAW. `.bank(...)` picks a drum machine. `.gain(...)` is volume (you'll learn this properly in Lesson 2).
 
 ```strudel title="Techno skeleton — 130 BPM"
 setcpm(130/4)
@@ -284,7 +282,7 @@ $: s("~ ~ sd ~ ~ ~ sd ~")
 $: s("hh*8").gain(0.5)
 ```
 
-> **Try (final challenge):** Take the techno skeleton and add a clap fill that happens only every 4th bar, using `< >`. Then change one kick to `bd?` somewhere, and check whether you like it.
+> **Challenge (final):** Take the techno skeleton and add a clap fill that happens only every 4th bar, using `< >`. Then change one kick to `bd?` somewhere, and check whether you like it.
 
 ```check id="skeleton"
 ```

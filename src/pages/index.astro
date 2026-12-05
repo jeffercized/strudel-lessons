@@ -6,9 +6,24 @@ import { lessonSections } from '../lib/progress';
 const lessons = await Promise.all(
   sortLessons(await getCollection('lessons')).map(async (l) => ({ ...l, sections: lessonSections((await render(l)).headings) })),
 );
+const first = lessons[0];
+const resume = lessons.map((l) => ({ id: l.id, number: l.data.number, title: l.data.title, sections: l.sections.map((s) => ({ slug: s.slug, title: s.title })) }));
 ---
 <Base title="Strudel Lessons">
   <h1>Strudel Lessons</h1>
+  <section class="start-here" aria-labelledby="start-here-title">
+    <h2 id="start-here-title">Start here</h2>
+    <p><a href="https://strudel.cc">Strudel</a> lets you make music by typing short lines of code in your browser. No music or coding experience needed.</p>
+    <ul>
+      <li><strong>Turn your sound on.</strong> Headphones help, especially for bass.</li>
+      <li><strong>Every code box plays.</strong> Press <strong>Play</strong> (or Cmd/Ctrl+Enter), change a number, and play it again. <strong>Stop</strong> or Cmd/Ctrl+. stops it.</li>
+      <li><strong>Take your time.</strong> Each lesson is short sections with a quick check after each one. Mark a section complete when it clicks.</li>
+      <li><strong>Your progress stays in this browser.</strong> No account, nothing to sign up for.</li>
+    </ul>
+    {first && (
+      <a class="button button--primary" data-resume href={`/lessons/${first.id}/`}>Start Lesson {first.data.number}: {first.data.title} →</a>
+    )}
+  </section>
   <ol class="lesson-list">
     {lessons.map((l) => (
       <li>
@@ -21,9 +36,11 @@ const lessons = await Promise.all(
             </span>
           )}
           <div class="goal">{l.data.goal}</div>
+          {l.sections.length > 0 && <span class="lesson-bar" aria-hidden="true"><span data-section-bar={l.id}></span></span>}
         </a>
       </li>
     ))}
   </ol>
+  <script is:inline type="application/json" id="resume-data" set:html={JSON.stringify(resume).replace(/</g, '\\u003c')} />
   <script>import '../scripts/done.ts';</script>
 </Base>

@@ -2,15 +2,17 @@ import type { Blockquote, Root } from 'mdast';
 import { toString } from 'mdast-util-to-string';
 import { visit } from 'unist-util-visit';
 
-export type CalloutKind = 'piano' | 'try' | 'key';
+export type CalloutKind = 'piano' | 'try' | 'challenge' | 'key';
 
 export function calloutKind(text: string): CalloutKind | null {
-  const m = /^(Piano|Try|Key idea)\b/.exec(text.trim());
+  const m = /^(Piano|Try|Experiment|Challenge|Key idea)\b/.exec(text.trim());
   if (!m) return null;
-  return m[1] === 'Piano' ? 'piano' : m[1] === 'Try' ? 'try' : 'key';
+  // "Experiment" (no right answer, just listen) shares the old "Try" style.
+  const kinds: Record<string, CalloutKind> = { Piano: 'piano', Try: 'try', Experiment: 'try', Challenge: 'challenge', 'Key idea': 'key' };
+  return kinds[m[1]];
 }
 
-/** `> **Piano:** …`, `> **Try:** …` and `> **Key idea:** …` become styled callouts. */
+/** `> **Piano:** …`, `> **Experiment:** …` (or the older `Try`), `> **Challenge:** …` and `> **Key idea:** …` become styled callouts. */
 export function remarkCallouts() {
   return (tree: Root) => {
     visit(tree, 'blockquote', (node: Blockquote) => {

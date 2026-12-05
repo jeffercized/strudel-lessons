@@ -17,6 +17,8 @@ describe('calloutKind', () => {
     expect(calloutKind('Try:')).toBe('try');
     expect(calloutKind('Try (final challenge):')).toBe('try');
     expect(calloutKind('Key idea:')).toBe('key');
+    expect(calloutKind('Experiment:')).toBe('try');
+    expect(calloutKind('Challenge:')).toBe('challenge');
     expect(calloutKind('Key:')).toBeNull();
     expect(calloutKind('Tryhard')).toBeNull();
     expect(calloutKind('Note:')).toBeNull();

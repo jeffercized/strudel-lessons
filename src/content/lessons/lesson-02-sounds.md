@@ -31,13 +31,13 @@ Every sound in Strudel has three parts you can change on their own:
 | `rd` | ride cymbal | a brighter steady ticking |
 | `cr` | crash cymbal | the first beat of a new section |
 | `lt` `mt` `ht` | low / mid / high tom | fills |
-| `perc` `cb` `sh` `tb` | percussion, cowbell, shaker, tambourine | extra texture |
+| `cb` `sh` `tb` | cowbell, shaker, tambourine | extra texture |
 
 ```strudel title="Every drum, one at a time"
 s("bd sd cp rim hh oh rd cr lt mt ht cb")
 ```
 
-> **Try:** Replace the whole line with just the sounds you'd want in a techno track. Keep it to four or five.
+> **Experiment:** Replace the whole line with just the sounds you'd want in a techno track. Keep it to four or five.
 
 ---
 
@@ -82,7 +82,7 @@ $: s("[~ oh]*4").bank("RolandTR909")
 $: s("hh*16").bank("RolandTR909").gain(0.4)
 ```
 
-> **Try:** Swap the kick's bank to `RolandTR909`. Which one would you put under a trance lead? Which one under a bassline?
+> **Experiment:** Swap the kick's bank to `RolandTR909`. Which one would you put under a trance lead? Which one under a bassline?
 
 ---
 
@@ -106,7 +106,7 @@ s("bd*4").bank("RolandTR909").n("<0 1 2 3 4 5>")
 
 `.n(...)` is another way to set the variation. Putting `< >` inside means "a different one every cycle". Listen, and when you hear the one you like, count which bar it was and write it in: `bd:3`.
 
-> **Try:** Run the same trick on the clap: `s("~ cp ~ cp").bank("RolandTR909").n("<0 1 2 3>")`.
+> **Experiment:** Run the same trick on the clap: `s("~ cp ~ cp").bank("RolandTR909").n("<0 1 2 3>")`.
 
 ---
 
@@ -129,7 +129,7 @@ $: s("hh*16").bank("RolandTR909").gain("[0.8 0.3 0.5 0.3]*4")
 
 > **Piano:** This is velocity. A pianist never plays every note at the same force, and a machine that does sounds stiff. A pattern like `0.8 0.3 0.5 0.3` is exactly how your hand accents sixteenths: strong on the beat, weak in between, medium on the "and".
 
-> **Try:** Change the gain pattern to `[0.3 0.3 0.8 0.3]*4` so the accent lands on the off-beat. That's a different groove from the same notes.
+> **Experiment:** Change the gain pattern to `[0.3 0.3 0.8 0.3]*4` so the accent lands on the off-beat. That's a different groove from the same notes.
 
 ---
 
@@ -187,7 +187,7 @@ $: s("~ ~ ~ <~ ~ ~ [rim rim rim]>").bank("RolandTR909").gain(0.5)
 
 The last line is a rimshot fill that only happens on bar 4, right before the crash comes back. That's a phrase, not a loop.
 
-> **Try (final challenge):**
+> **Challenge (final):**
 > 1. Audition the kick with `.n("<0 1 2 3>")` and lock in your favorite.
 > 2. Swap the whole kit to `RolandTR808` and listen. Then swap only the kick back to 909.
 > 3. Make the rimshot fill climb in pitch with `.speed(...)`.
