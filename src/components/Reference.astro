@@ -1,0 +1,32 @@
+---
+import { referenceUpTo } from '../lib/reference';
+interface Props { lesson: number }
+const { lesson } = Astro.props;
+const lessons = referenceUpTo(lesson);
+---
+<aside class="reference" id="reference" aria-labelledby="reference-title" data-reference data-current={lesson}>
+  <div class="reference__head">
+    <h2 id="reference-title">Reference</h2>
+    <button type="button" class="link-button" data-ref-all>Expand all</button>
+    <button type="button" class="reference__close" data-ref-close aria-label="Close reference">✕</button>
+  </div>
+  {lessons.map((l) => (
+    <details class="reference__lesson" data-ref-lesson={l.lesson} open={l.lesson === lesson}>
+      <summary>Lesson {l.lesson}{l.lesson === lesson && <span class="reference__now"> · this lesson</span>}</summary>
+      {l.groups.map((g) => (
+        <section class="reference__group">
+          <h3>{g.group}</h3>
+          <dl>
+            {g.entries.map((e) => (
+              <div class="reference__entry">
+                <dt><code>{e.code}</code></dt>
+                <dd>{e.meaning}{e.example && <code class="reference__example">{e.example}</code>}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </details>
+  ))}
+</aside>
+<button type="button" class="reference-toggle button" data-ref-open aria-controls="reference" aria-expanded="false">Reference</button>

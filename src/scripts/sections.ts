@@ -43,7 +43,7 @@ if (strip) {
         button.setAttribute('aria-pressed', String(on));
       }
       document.getElementById(s.slug)?.classList.toggle('is-complete', on);
-      strip.querySelector(`[data-section-link="${CSS.escape(s.slug)}"]`)?.classList.toggle('is-complete', on);
+      for (const link of document.querySelectorAll(`[data-section-link="${CSS.escape(s.slug)}"]`)) link.classList.toggle('is-complete', on);
     }
     const n = countDone(sections, done);
     countEl.textContent = `${n} / ${sections.length} sections`;
@@ -81,4 +81,33 @@ if (strip) {
   }
 
   paint();
+
+  // Left sidebar (wide screens): highlight the section you're reading.
+  const tocLinks = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')].map((a) => [a.dataset.sectionLink!, a]));
+  if (tocLinks.size > 0 && 'IntersectionObserver' in window) {
+    const headings = sections.map((s) => document.getElementById(s.slug)).filter((h): h is HTMLElement => h !== null);
+    let current = '';
+    const mark = () => {
+      // The current section is the last heading above the top third of the screen.
+      const line = window.innerHeight / 3;
+      let id = headings[0]?.id ?? '';
+      for (const h of headings) if (h.getBoundingClientRect().top <= line) id = h.id;
+      if (id === current) return;
+      current = id;
+      for (const [slug, a] of tocLinks) {
+        if (slug === id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        mark();
+      });
+    }, { passive: true });
+    mark();
+  }
 }

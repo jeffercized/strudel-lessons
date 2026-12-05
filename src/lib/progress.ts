@@ -26,7 +26,8 @@ export function shortTitle(text: string): string {
   const t = text.trim();
   const m = /^(\d+\.)\s*(.*)$/.exec(t);
   const num = m ? `${m[1]} ` : '';
-  const rest = (m ? m[2] : t).split(':')[0].trim();
+  // Split at a colon followed by a space, so a symbol like `:n` in the heading survives.
+  const rest = (m ? m[2] : t).split(/\s*:\s+/)[0].trim();
   return `${num}${rest || t}`.trim();
 }
 
