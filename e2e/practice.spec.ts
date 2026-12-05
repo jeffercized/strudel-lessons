@@ -37,6 +37,7 @@ test.describe('inline checks', () => {
   test('one sound at a time: a check stops a lesson block, and the reverse', async ({ page }) => {
     await page.goto(LESSON);
     const block = page.locator('.strudel-block').first();
+    await block.scrollIntoViewIfNeeded();
     await expect.poll(() => block.evaluate((b) => !!(b.querySelector('strudel-editor') as HTMLElement & { editor?: unknown })?.editor), { timeout: 20000 }).toBe(true);
     await block.getByRole('button', { name: '▶ Play' }).click();
     await expect(block).toHaveClass(/is-playing/);

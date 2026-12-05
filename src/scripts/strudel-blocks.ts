@@ -24,7 +24,23 @@ function isRunShortcut(e: KeyboardEvent): boolean {
   return e.key === 'Enter' && (e.metaKey || e.ctrlKey || e.altKey);
 }
 
-async function mount(block: HTMLElement): Promise<void> {
+/**
+ * Turn a static block into a live Strudel editor. Each block is mounted once, when it scrolls
+ * near the screen or when its Play button is pressed, whichever comes first, so a lesson with
+ * 15 blocks doesn't start 15 editors at once on a phone or older iPad.
+ */
+const mounted = new WeakMap<HTMLElement, Promise<(() => Promise<void>) | null>>();
+function ensureMounted(block: HTMLElement): Promise<(() => Promise<void>) | null> {
+  let m = mounted.get(block);
+  if (!m) {
+    m = mount(block);
+    mounted.set(block, m);
+  }
+  return m;
+}
+
+/** Returns the block's run function, or null if the player failed to load. */
+async function mount(block: HTMLElement): Promise<(() => Promise<void>) | null> {
   const index = Number(block.dataset.index);
   const original = block.dataset.code ?? '';
   const id = `${lesson}:${index}`;
@@ -45,7 +61,7 @@ async function mount(block: HTMLElement): Promise<void> {
   } catch (err) {
     el.remove();
     status.textContent = `${(err as Error).message} Use "Open in strudel.cc" instead.`;
-    return;
+    return null;
   }
   fallback?.remove();
 
@@ -113,7 +129,7 @@ async function mount(block: HTMLElement): Promise<void> {
   host.addEventListener('keyup', syncSoon);
   host.addEventListener('paste', syncSoon);
 
-  button('play').addEventListener('click', () => void run());
+  block.dataset.ready = 'true';
   button('stop').addEventListener('click', stop);
   button('reset').addEventListener('click', () => {
     editor.setCode(original);
@@ -128,8 +144,28 @@ async function mount(block: HTMLElement): Promise<void> {
   });
 
   sync();
+  return run;
 }
 
-for (const block of document.querySelectorAll<HTMLElement>('.strudel-block')) {
-  void mount(block);
+const blocks = [...document.querySelectorAll<HTMLElement>('.strudel-block')];
+for (const block of blocks) {
+  // Play works even before the editor exists: it mounts the block, then plays it.
+  block.querySelector('[data-action="play"]')?.addEventListener('click', () => {
+    void ensureMounted(block).then((run) => run?.());
+  });
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        observer.unobserve(e.target);
+        void ensureMounted(e.target as HTMLElement);
+      }
+    },
+    { rootMargin: '600px 0px' },
+  );
+  for (const block of blocks) observer.observe(block);
+} else {
+  for (const block of blocks) void ensureMounted(block);
 }

@@ -19,8 +19,13 @@ test('lesson 1 has every block, and no horizontal scroll', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
-test('players mount', async ({ page }) => {
+test('players mount lazily: none far down the page at first, every one once scrolled to', async ({ page }) => {
   await page.goto(LESSON);
+  // The lesson text shows before any player exists.
+  await expect(page.locator('h1')).toBeVisible();
+  // Blocks far below the screen wait until you get near them.
+  await expect(page.locator('.strudel-block').last().locator('strudel-editor')).toHaveCount(0);
+  for (const block of await page.locator('.strudel-block').all()) await block.scrollIntoViewIfNeeded();
   // Lesson players only; the page also has one hidden player for the checks.
   await expect(page.locator('.strudel-block strudel-editor')).toHaveCount(13);
   // Each element must have finished creating its editor, with the lesson's code loaded.
@@ -32,6 +37,14 @@ test('players mount', async ({ page }) => {
       }).length,
     );
   await expect.poll(ready, { timeout: 20000 }).toBe(13);
+});
+
+test('Play on a block that has not loaded yet still plays it', async ({ page }) => {
+  await page.goto(LESSON);
+  const block = page.locator('.strudel-block').last();
+  await block.evaluate((b) => b.scrollIntoView({ behavior: 'instant' }));
+  await block.getByRole('button', { name: '▶ Play' }).click();
+  await expect(block).toHaveClass(/is-playing/, { timeout: 20000 });
 });
 
 test('every page links to the source code (AGPL)', async ({ page }) => {

@@ -26,6 +26,7 @@ test('sound plays under the security policy, with nothing blocked', async ({ pag
   const violations = await watchViolations(page);
   await page.goto(LESSON);
   const block = page.locator('.strudel-block').first();
+  await block.scrollIntoViewIfNeeded();
   await expect.poll(() => block.evaluate((b) => !!(b.querySelector('strudel-editor') as HTMLElement & { editor?: unknown })?.editor), { timeout: 20000 }).toBe(true);
   await block.getByRole('button', { name: '▶ Play' }).click();
   await expect(block).toHaveClass(/is-playing/);
@@ -53,7 +54,7 @@ test('the policy blocks what it should', async ({ page }) => {
     await new Promise((r) => setTimeout(r, 200));
     let otherHost = 'allowed';
     try {
-      await fetch('https://unpkg.com/@strudel/repl@1.3.0/package.json'); // unpkg is allowed for scripts only
+      await fetch('https://example.com/'); // only the sample host is allowed
     } catch {
       otherHost = 'blocked';
     }
