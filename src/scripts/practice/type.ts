@@ -20,7 +20,7 @@ export const mountType: MountItem<TypeItem> = (root, item, { sound, report }) =>
 
   const wanted = (() => {
     const r = parseLine(item.code);
-    return isError(r) ? null : r.mini;
+    return isError(r) ? null : r;
   })();
 
   const renderTarget = () => {
@@ -67,7 +67,12 @@ export const mountType: MountItem<TypeItem> = (root, item, { sound, report }) =>
       report(false);
       return say(fb, 'bad', r.error);
     }
-    if (wanted !== null && sameRhythm(r.mini, wanted)) {
+    // Lesson 2 lines differ by machine, volume or pitch, so those must match too, not only the rhythm.
+    const differs = wanted === null ? [] : (['bank', 'gain', 'speed'] as const).filter((k) => r[k] !== wanted[k]);
+    if (wanted !== null && sameRhythm(r.mini, wanted.mini) && differs.length > 0) {
+      report(false);
+      say(fb, 'bad', `Right rhythm, but check the ${differs.map((k) => code(`.${k}`)).join(' and ')} part: it doesn't match the target.`);
+    } else if (wanted !== null && sameRhythm(r.mini, wanted.mini)) {
       report(true);
       const exact = input.value.trim() === item.code;
       say(fb, 'good', exact ? 'Correct.' : `Correct. It plays the same as ${code(item.code)}, written a different way.`);

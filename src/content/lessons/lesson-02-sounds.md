@@ -16,6 +16,9 @@ Every sound in Strudel has three parts you can change on their own:
 
 > **Piano:** The name is the note, the bank is the instrument (a Steinway vs. a Rhodes vs. a Wurlitzer), and the variation is like choosing between two different recordings of that instrument. Same note, same rhythm, but it feels completely different.
 
+```check id="sounds-big-idea"
+```
+
 ---
 
 ## 1. The drum names worth knowing
@@ -38,6 +41,9 @@ s("bd sd cp rim hh oh rd cr lt mt ht cb")
 ```
 
 > **Experiment:** Replace the whole line with just the sounds you'd want in a techno track. Keep it to four or five.
+
+```check id="drum-names"
+```
 
 ---
 
@@ -68,6 +74,9 @@ The rhythm didn't change. The genre almost did.
 
 > **Heads-up:** Not every machine has every drum. If a sound goes silent after you add a bank, that machine doesn't have it. On strudel.cc, the **sounds** tab lists what each bank contains.
 
+```check id="bank"
+```
+
 ---
 
 ## 3. Different banks on different layers
@@ -83,6 +92,9 @@ $: s("hh*16").bank("RolandTR909").gain(0.4)
 ```
 
 > **Experiment:** Swap the kick's bank to `RolandTR909`. Which one would you put under a trance lead? Which one under a bassline?
+
+```check id="layer-banks"
+```
 
 ---
 
@@ -108,6 +120,9 @@ s("bd*4").bank("RolandTR909").n("<0 1 2 3 4 5>")
 
 > **Experiment:** Run the same trick on the clap: `s("~ cp ~ cp").bank("RolandTR909").n("<0 1 2 3>")`.
 
+```check id="variation"
+```
+
 ---
 
 ## 5. `.gain()` : volume, and why it makes drums feel human
@@ -131,6 +146,9 @@ $: s("hh*16").bank("RolandTR909").gain("[0.8 0.3 0.5 0.3]*4")
 
 > **Experiment:** Change the gain pattern to `[0.3 0.3 0.8 0.3]*4` so the accent lands on the off-beat. That's a different groove from the same notes.
 
+```check id="gain"
+```
+
 ---
 
 ## 6. `.speed()` : pitch a drum up or down
@@ -147,6 +165,9 @@ s("~ ~ ~ [lt lt lt lt]").bank("RolandTR909").speed("[1 1.2 1.5 2]")
 
 ```strudel title="Reverse cymbal into the next bar"
 s("~ ~ ~ cr").bank("RolandTR909").speed(-1)
+```
+
+```check id="speed"
 ```
 
 ---
@@ -167,6 +188,9 @@ $: s("bd*4").bank("RolandTR909")
 $: s("~ cp ~ cp").bank("RolandTR909")
 $: s("[~ oh]*4").bank("RolandTR909").gain(0.6)
 $: s("<cr ~ ~ ~>").bank("RolandTR909").gain(0.7)
+```
+
+```check id="crash"
 ```
 
 ---
@@ -191,6 +215,9 @@ The last line is a rimshot fill that only happens on bar 4, right before the cra
 > 1. Audition the kick with `.n("<0 1 2 3>")` and lock in your favorite.
 > 2. Swap the whole kit to `RolandTR808` and listen. Then swap only the kick back to 909.
 > 3. Make the rimshot fill climb in pitch with `.speed(...)`.
+
+```check id="kit"
+```
 
 ---
 

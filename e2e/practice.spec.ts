@@ -203,3 +203,29 @@ test('grid diagrams play and stop, one sound at a time', async ({ page }) => {
   await grid('bd@3 sd').getByRole('button', { name: '■ Stop' }).click();
   await expect(stretch).toHaveAttribute('aria-pressed', 'false');
 });
+
+test.describe('lesson 2 checks', () => {
+  const L2 = '/lessons/lesson-02-sounds/';
+
+  test('every section has its check, and the Mixed review is linked', async ({ page }) => {
+    await page.goto(L2);
+    await expect(page.locator('.check .runner__label')).toHaveCount(9);
+    await expect(page.locator('.check--missing')).toHaveCount(0);
+    await expect(page.locator('.check[data-check="bank"] .runner__label')).toHaveText('Check · Type');
+    await expect(page.getByRole('link', { name: 'Mixed review →' })).toHaveAttribute('href', `${L2}practice/`);
+    await noSideScroll(page);
+  });
+
+  test('Type: the right rhythm on the wrong machine is not counted as right', async ({ page }) => {
+    await page.goto(L2);
+    const check = page.locator('.check[data-check="bank"]');
+    await check.getByRole('button', { name: /From memory/ }).click();
+    const input = check.locator('[data-type="input"]');
+    await input.fill('s("bd*4, ~ cp ~ cp").bank("RolandTR808")');
+    await check.locator('[data-type="check"]').click();
+    await expect(check.locator('[data-type="fb"]')).toContainText("Right rhythm, but check the .bank part");
+    await input.fill('s("bd*4, ~ cp ~ cp").bank("RolandTR909")');
+    await check.locator('[data-type="check"]').click();
+    await expect(check.locator('[data-type="fb"]')).toContainText('Correct.');
+  });
+});
