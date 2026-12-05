@@ -25,7 +25,7 @@ Checks (the same ones CI runs on every pull request):
 
 ```sh
 npm run lint && npm run typecheck && npm test && npm run build
-npx playwright test   # browser tests, under the same security headers as the live site
+npx playwright test   # browser tests (CI runs these too), under the same security headers as the live site
 ```
 
 ## Where things are

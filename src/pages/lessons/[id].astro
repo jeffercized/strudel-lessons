@@ -81,10 +81,5 @@ const sections = lessonSections(headings);
   </div>
   {checks && <script is:inline type="application/json" id="practice-data" set:html={JSON.stringify({ lesson: entry.id, checks }).replace(/</g, '\\u003c')} />}
   <DrillTemplates />
-  <script>import '../../scripts/done.ts';</script>
-  <script>import '../../scripts/strudel-blocks.ts';</script>
-  <script>import '../../scripts/sections.ts';</script>
-  <script>import '../../scripts/checks.ts';</script>
-  <script>import '../../scripts/grid-play.ts';</script>
-  <script>import '../../scripts/reference.ts';</script>
+  <script>import '../../scripts/lesson-page.ts';</script>
 </Base>
