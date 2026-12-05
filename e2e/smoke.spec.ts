@@ -68,3 +68,13 @@ test('every page has the tab icon and share-preview tags', async ({ page, reques
   }
   expect((await request.get('/favicon.ico')).status()).toBe(200);
 });
+
+test('keyboard: the first Tab shows "Skip to content", which jumps past the header', async ({ page }) => {
+  await page.goto(LESSON);
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main#main')).toBeFocused();
+});

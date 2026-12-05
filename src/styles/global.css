@@ -31,6 +31,10 @@ button, .button {
   display: inline-flex; align-items: center; text-decoration: none;
 }
 button:hover, .button:hover { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main:focus { outline: none; }
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 10; padding: 10px 16px; background: var(--accent); color: var(--bg); font-weight: 600; border-radius: var(--radius); }
+.skip-link:focus { top: 12px; }
 
 .start-here { margin: 0 0 2rem; padding: 16px; background: var(--surface); border-radius: var(--radius); border-left: 4px solid var(--accent); }
 .start-here h2 { margin: 0 0 8px; font-size: 1.2em; }
@@ -71,7 +75,13 @@ button:hover, .button:hover { border-color: var(--accent); }
 .strudel-block__editor canvas { max-width: 100%; }
 .strudel-block__controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .strudel-block__status { margin: 6px 0 0; color: var(--muted); font-size: 0.85em; min-height: 1.2em; }
+.strudel-block { position: relative; }
 .strudel-block.is-playing { outline: 2px solid var(--try); }
+/* Not only the green outline: a text label says it's playing, for color-blind readers too. */
+.strudel-block.is-playing::after {
+  content: "▶ Playing"; position: absolute; top: 10px; right: 12px;
+  font: 600 12px var(--mono); color: var(--try);
+}
 
 blockquote { margin: 1.25rem 0; padding: 10px 16px; border-left: 4px solid var(--surface-2); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; }
 blockquote p { margin: 0.4em 0; }
